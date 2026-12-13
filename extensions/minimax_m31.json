@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "minimax_m31",
+  "description": "MiniMax-M3.1-Flash on Strix Halo: routed experts streamed from the SSD through a GPU cache, sparse attention, images and tool calls",
+  "homepage": "https://github.com/felladrin/minimax-m31-gufo-extension",
+  "license": "MIT AND LicenseRef-MiniMax-Community-License",
+  "maintainers": [
+    "@felladrin"
+  ],
+  "source": "https://github.com/felladrin/minimax-m31-gufo-extension",
+  "base_model": "MiniMax-M3.1-Flash",
+  "quantization": ["UD-IQ2_XXS", "UD-IQ3_S"],
+  "drafting": [],
+  "image_input": true,
+  "releases": [
+    {
+      "version": "0.1.0",
+      "revision": "8c23c08c79686e565d1be488faffb6f4fd3745d8",
+      "digest": "sha256:6080b7cf8a62d1e177767043071618127f85856fb66f153f299da609df3607c4",
+      "api_version": ">= 0.3.76",
+      "platforms": [
+        "linux"
+      ],
+      "notes": "First registry release. Built and validated on Gufo 0.41.0 (extension API 0.3.76). It also builds on Gufo 0.42.0 (API 0.3.92) and passes its CPU checks there, but prefill measured 2.5 % slower, so I serve it on 0.41.0."
+    }
+  ]
+}
