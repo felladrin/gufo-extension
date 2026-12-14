@@ -716,12 +716,12 @@
       "releases": [
         {
           "api_version": ">= 0.3.76",
-          "digest": "sha256:3ab8dfe9295803fc5139a3a26a9d099db2d4455b116ca21ea3152e003c89c222",
+          "digest": "sha256:a4c203142cab682359769aa0c96ccd22c6eafb47da625c1a66da409877843481",
           "notes": "First registry release. Built and validated on Gufo 0.41.0 (extension API 0.3.76). It also builds and passes its CPU checks on Gufo 0.42.0 (API 0.3.92), but prefill measured 2.1 % slower there, so I serve it on 0.41.0.",
           "platforms": [
             "linux"
           ],
-          "revision": "87d8a3e6d9913db0defa9ad86b981123529637b5",
+          "revision": "c9c0460671406fce3d838a7972547869e01dbf7f",
           "version": "0.1.0"
         }
       ],
