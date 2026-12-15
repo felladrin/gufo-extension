@@ -818,6 +818,16 @@
       ],
       "releases": [
         {
+          "api_version": ">= 0.3.97",
+          "digest": "sha256:e55f5e91abf08d077cdcb76d98df5ad2479267944ff94205d93b5d810493414e",
+          "notes": "MiniMax's own tool-call syntax, registered as a Gufo dialect (PR #2), on top of the 0.1.1 review follow-ups (PR #1): pinned model sources and models.lock.json, the vendored ggml's settings kept out of the CMake cache, the diagnostics variables compiled out of the module, and no gdb fork on a ggml assert. Needs a Gufo built from main after gufo-org/gufo#2016 (extension API 0.3.97): no release carries it, so 0.41.0 (0.3.76) and 0.42.0 (0.3.92) do not build this. Built and CPU-checked against the edge image (API 0.3.102).",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "cb5ec22d5bc72157d3a57d5a3750ef24fac8992e",
+          "version": "0.2.0"
+        },
+        {
           "api_version": ">= 0.3.76",
           "digest": "sha256:f7635710439c5a881ac9b864903862376ecdef2a365b80dbab45fef9d876355f",
           "notes": "First registry release. Built and validated on Gufo 0.41.0 (extension API 0.3.76). It also builds on Gufo 0.42.0 (API 0.3.92) and passes its CPU checks there, but prefill measured 2.5 % slower, so I serve it on 0.41.0.",
