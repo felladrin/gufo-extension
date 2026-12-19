@@ -945,6 +945,16 @@
       ],
       "releases": [
         {
+          "api_version": ">= 0.3.111",
+          "digest": "sha256:59ad7677f927dca9a06e025b3b4abc0fde11d9ad070b1be4d7a3f6a7f94b3830",
+          "notes": "Tool calls now work on Gufo 0.43.0, the first release with the keyed tag closers (gufo-org/gufo#2016) that the native dialect needs: several calls in one turn come back as separate calls, the grammar lets the model write a second call, and a streamed call no longer leaks its closing tag into the arguments or ends with an unsafe-stream error. Requires Gufo 0.43.0 or later (extension API 0.3.111). Two limits come from Gufo and are in the README: an array of objects can come back empty, and a number comes back as a string.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "5df47fb3ca8c750654bc93c6e7a2bc252b217ca3",
+          "version": "0.2.1"
+        },
+        {
           "api_version": ">= 0.3.97",
           "digest": "sha256:e55f5e91abf08d077cdcb76d98df5ad2479267944ff94205d93b5d810493414e",
           "notes": "MiniMax's own tool-call syntax, registered as a Gufo dialect (PR #2), on top of the 0.1.1 review follow-ups (PR #1): pinned model sources and models.lock.json, the vendored ggml's settings kept out of the CMake cache, the diagnostics variables compiled out of the module, and no gdb fork on a ggml assert. Needs a Gufo built from main after gufo-org/gufo#2016 (extension API 0.3.97): no release carries it, so 0.41.0 (0.3.76) and 0.42.0 (0.3.92) do not build this. Built and CPU-checked against the edge image (API 0.3.102).",
