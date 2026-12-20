@@ -973,6 +973,17 @@
       ],
       "releases": [
         {
+          "api_version": ">= 0.3.92, < 0.3.123",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:6101541a5e2652d3bb52eb1c7197a17ad7082e8579b696adb15cfb471a9ebb95",
+          "notes": "--prefill-ubatch defaults to 2048, because the old default of 8192 failed at load. Built and tested on Gufo 0.44.0 (extension API 0.3.122): the CPU checks, a production llm entry, and a replay of a 36-turn agent session with every tool call returned as a call. api_version gets an upper bound, because the extension includes an experimental Gufo header. Agent use needs Gufo 0.44.0 or newer (gufo-org/gufo#2184); Gufo 0.41.0 can't read the bound, so it stays on 0.1.1.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "9acbcd292c57442d1be73a7576c94237a0152403",
+          "version": "0.1.2"
+        },
+        {
           "api_version": ">= 0.3.76",
           "digest": "sha256:df4c669aad1ac4a4eac7f3993a6da1b05ea6b973d4a9b8a460629b90fa15d135",
           "notes": "Review follow-ups to 0.1.0; model arithmetic unchanged. The model sources are pinned and models.lock.json records every file, the vendored ggml's settings stay out of the CMake cache, the diagnostics variables are compiled out of the module, a ggml assert no longer forks gdb, and the --speculative error names --mtp-draft. Built and validated on Gufo 0.41.0 (extension API 0.3.76); it also builds and passes its CPU checks on Gufo 0.42.0 (API 0.3.92).",

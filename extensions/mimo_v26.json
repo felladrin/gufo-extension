@@ -18,6 +18,17 @@
   "image_input": true,
   "releases": [
     {
+      "version": "0.1.2",
+      "revision": "9acbcd292c57442d1be73a7576c94237a0152403",
+      "digest": "sha256:6101541a5e2652d3bb52eb1c7197a17ad7082e8579b696adb15cfb471a9ebb95",
+      "api_version": ">= 0.3.92, < 0.3.123",
+      "platforms": [
+        "linux"
+      ],
+      "notes": "--prefill-ubatch defaults to 2048, because the old default of 8192 failed at load. Built and tested on Gufo 0.44.0 (extension API 0.3.122): the CPU checks, a production llm entry, and a replay of a 36-turn agent session with every tool call returned as a call. api_version gets an upper bound, because the extension includes an experimental Gufo header. Agent use needs Gufo 0.44.0 or newer (gufo-org/gufo#2184); Gufo 0.41.0 can't read the bound, so it stays on 0.1.1.",
+      "benchmarks": "docs/benchmarks.json"
+    },
+    {
       "version": "0.1.1",
       "revision": "a2b41210c6a3bb8a02154c4a47a6aa80f6de2ae0",
       "digest": "sha256:df4c669aad1ac4a4eac7f3993a6da1b05ea6b973d4a9b8a460629b90fa15d135",
