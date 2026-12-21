@@ -11,8 +11,10 @@ import subprocess
 import tempfile
 import unittest
 
+from unittest import mock
+
 from registry import (GUFO_FILES, api_version_error, benchmarks_errors, benchmarks_path_error,
-                      drafting_error, gufo_benchmarks, measured_revisions, model_fields_error,
+                      drafting_error, fetch, gufo_benchmarks, measured_revisions, model_fields_error,
                       parse_json, release_benchmarks_errors, releases_at, tree_digest)
 
 TESTDATA = Path(__file__).resolve().parent / "testdata"
@@ -387,6 +389,25 @@ class ReleaseBenchmarkListTest(unittest.TestCase):
         errors = self.errors(model_ids=("demo", "demo"))
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("also the model of docs/m0/benchmarks.json", errors[0])
+
+
+class FetchTest(unittest.TestCase):
+    def test_fetch_starts_no_git_maintenance(self):
+        """Since git 2.47 a fetch starts auto maintenance in the background; git 2.56
+        repacked the temporary clone while verify removed it ("Directory not empty")."""
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source"
+            source.mkdir()
+            git(source, "init", "--quiet")
+            (source / "extension.json").write_text("{}\n")
+            revision = commit(source, "release")
+            trace = Path(directory) / "trace.json"
+            with mock.patch.dict(os.environ, {"GIT_TRACE2_EVENT": str(trace)}):
+                fetch(source.as_uri(), revision, Path(directory) / "clone")
+            started = [json.loads(line).get("argv", []) for line in trace.read_text().splitlines()
+                       if json.loads(line).get("event") == "child_start"]
+            self.assertTrue(started)
+            self.assertFalse([argv for argv in started if "maintenance" in argv or "gc" in argv])
 
 
 class ReleasesAtTest(unittest.TestCase):

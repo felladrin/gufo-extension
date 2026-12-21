@@ -66,7 +66,7 @@ BENCHMARK_SEGMENT = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9._-]*$")
 BENCHMARK_MAX_BYTES = 8 << 20
 # gufo's benchmarks cover gfx1151 only for now.
 BENCHMARK_ARCHITECTURES = {"gfx1151"}
-GIT = ["git", "-c", "advice.detachedHead=false", "-c", "core.autocrlf=false"]
+GIT = ["git", "-c", "maintenance.auto=false", "-c", "advice.detachedHead=false", "-c", "core.autocrlf=false"]
 
 
 def tree_digest(root: Path) -> str:
