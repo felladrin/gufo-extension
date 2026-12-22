@@ -1,7 +1,7 @@
 {
     "schema": 1,
     "name": "qwen3_reranker_4b",
-    "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 2,675-2,842 tokens/s at 1-8 streams, 2.43x-2.59x over llama.cpp b13171",
+    "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 7,574-8,467 tokens/s at 1-8 streams, 6.87x-7.70x over llama.cpp b13171",
     "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
     "license": "MIT",
     "maintainers": [
@@ -15,6 +15,17 @@
     "drafting": [],
     "image_input": false,
     "releases": [
+        {
+            "version": "0.5.2",
+            "revision": "cbfbcc4da52dd6b8f1208abbfe547ba1f5ced2dd",
+            "digest": "sha256:136a008a54d0b7c4eb3c5d64dfe87e2ee237cc202545ad8615e325ef10281178",
+            "api_version": ">= 0.3.111",
+            "platforms": [
+                "linux"
+            ],
+            "benchmarks": "docs/benchmarks.json",
+            "notes": "Certified scorecard release for the v0.5.0 engine: code bytes identical to v0.5.0 (src/ and tests/ unchanged byte-for-byte across v0.5.1 and v0.5.2; the diffs are documentation, the benchmarks record, and version fields). v0.5.1 and v0.5.2 are docs-only successors of the v0.5.0 engine (src/ and tests/ byte-identical across 0.5.0, 0.5.1, 0.5.2; served binary 474ca4aa97103a3080df97f871975f83107444308868ffd1b02ec6a0711f83f1 measured at the v0.5.0 tree). v0.5.2 corrects the record for the registry validator: it drops model.sources (reserved for gufo-hosted models) and its runs cite this registered release. The listed revision carries extension.json version 0.5.2 and the clean record. Two always-on structural features: shared-prefix dedup (the chat-frame head every scored document shares is hoisted and computed once per request instead of once per document; a two-phase key sweep visits private tiles then shared tiles and never sweeps the masked gap; multi-segment dedup keeps concurrent different-query requests deduplicating) and k+64 pitched weight upload (projection weights land with 64 elements of row pitch so matrix cores read aligned rows; same math, faster loads). The dedup environment knob was removed for release: the fast path is unconditional. Certified 2026-12-21 on stock Gufo v0.44.0 (Extension API 0.3.122) on gfx1151 with warmed hipBLASLt plans, binary 474ca4aa97103a3080df97f871975f83107444308868ffd1b02ec6a0711f83f1: 7573.6 / 7636.5 / 8205.8 / 8467.3 prompt tokens/s at 1 / 2 / 4 / 8 streams (median of two sweeps, rank_order_identical true and top_k_agreement 1.0 in every cell, fast path green, spread <= 0.35 % below eight streams), 6.87x / 6.88x / 7.47x / 7.70x over the frozen llama.cpp b13171 baseline on the same corpus bytes; 40-document request 2949.7 tokens/s (2.76 documents/s) at the native 8192-token ceiling; load_ready_s 14.33; peak device memory 11047567360 B with no residency leak at teardown. FP32 golden parity PASS against HF transformers fp32 goldens (goldens 4aa333ac, corpus c220371c): mean absolute margin delta 0.0106, p99 0.0293, 0 rank flips, Spearman 1.0, top-1 equal. Numerics contract stated positively: dedup changes key accumulation order, so score tail bits move while the ordering never moves; rank-exactness replaces the byte-identity claim held through v0.4.x. api_version stays floor-only >= 0.3.111: the extension asks the host for no off-surface kernel. Linux and gfx1151 only. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled."
+        },
         {
             "version": "0.4.1",
             "revision": "82cb113fa5c1cc871591e153d841ede18fcd3654",

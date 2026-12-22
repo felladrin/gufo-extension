@@ -241,6 +241,35 @@
       ],
       "source": "https://github.com/gabrielperales/diffusiongemma-gufo-extension"
     },
+    "fish_drama3": {
+      "base_model": "Fish Audio Drama-3",
+      "description": "Fish Audio Drama-3 (35B MoE, 3B active, FP8 routed experts + BF16 attention/tower, 44.1 kHz Causal DAC) text-to-speech and zero-shot ICL voice cloning on AMD Strix Halo (gfx1151)",
+      "drafting": [],
+      "homepage": "https://github.com/rikaaa0928/fish-drama3-gufo-extension",
+      "image_input": false,
+      "license": "MIT",
+      "maintainers": [
+        "@rikaaa0928"
+      ],
+      "quantization": [
+        "FP8",
+        "BF16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.24",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:48ab023c63415a89a2c25f977e53df61f9d51fade6d13b48643ff19dff7a5c4b",
+          "notes": "Native HIP inference for Fish Audio Drama-3 (fishaudio/drama-3) on AMD gfx1151 (Linux): 40-layer hybrid Slow-AR MoE (30 Gated DeltaNet + 10 Full-Attention layers, 256 routed experts top-8 with native F8_E4M3 + 128x128 F32 block scales), 13-layer Fast-AR codebook tower, 44.1 kHz Causal DAC codec with C++ codec.pth/codec.safetensors loader, dual-stream asynchronous codec/backbone pipeline (hardware_queues: 2), and GPU reference-prefix KV/recurrent state caching. Supports static GUFO_EXTENSION_DIRS and dynamic loadable modules (`gufo extension install`, with explicit icu-uc/icu-i18n/rocblas package declarations) on Gufo v0.43.0 (API 0.3.122). Verified via fish_drama3.config, fish_drama3.gpu (FP8 MoE cosine=1 max_abs_diff=8.77e-5; DeltaNet cosine=1 max_abs_diff=2.09e-7; streaming vs offline max_diff=0), HTTP/SSE/WebSocket byte-exact PCM parity, and gfx1151 TTS benchmarks (64 frames / 2.972 s Base ICL: 2.846 s buffered RTF 0.957x, 0.696 s first audio streamed, 49.48 GiB peak device memory, 0 extra GTT). Model weights are not bundled and carry the Fish Audio Community License Agreement (v1.0).",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "097f56bf7b07bbab76f75fd1a20437e15a6cf629",
+          "version": "0.2.0"
+        }
+      ],
+      "source": "https://github.com/rikaaa0928/fish-drama3-gufo-extension"
+    },
     "flash_next_gyro": {
       "base_model": "Qwen3.8 Flash-Next",
       "description": "Qwen3.8 Flash-Next with Agention Gyro trellis (TQ2_T) routed experts on Strix Halo",
@@ -1006,6 +1035,34 @@
       ],
       "source": "https://github.com/felladrin/mimo-v26-gufo-extension"
     },
+    "ming_image": {
+      "base_model": "Ming-Image-0.2-Design",
+      "description": "inclusionAI Ming-Image-0.2-Design text-to-image on Strix Halo (gfx1151): BailingMoeV2 prompt encoder with experts streamed from the SSD, 30-layer DiT and RGBA VAE, official BF16 weights",
+      "drafting": [],
+      "homepage": "https://github.com/mminggmmingg/ming-image-gufo-extension",
+      "image_input": false,
+      "license": "MIT",
+      "maintainers": [
+        "@mminggmmingg"
+      ],
+      "quantization": [
+        "BF16"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.122, < 0.3.123",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:f6fcac92f4ead751d5ad589e09636c329f961ee5545ae4537c5a07032ef26acf",
+          "notes": "First release: text-to-image through `gufo serve image` (provider ming_image, model id ming-image-0.2-design), 12 steps by default, the reference 1024 and 2048 area buckets, RGBA output. Checked against the reference PyTorch pipeline on the official weights (1024x1024, seed 42): prompt tokens, language-model input, sigmas and timestep embedding identical, first DiT step relative L2 1.4 %, image PSNR 28.5 dB. Measured with Gufo's model-bench on Gufo 0.44.0 (6162ae2b, Nix build, module installed with gufo extension install): 1024x1024 47.2 s, 2048x2048 283.4 s, peak 13.8 / 16.8 GiB. Uses three experimental extension headers, hence the upper API bound.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "1cd92eda1c42f64f07b59bda9eed254ab08954d1",
+          "version": "0.1.0"
+        }
+      ],
+      "source": "https://github.com/mminggmmingg/ming-image-gufo-extension"
+    },
     "minimax_m31": {
       "base_model": "MiniMax-M3.1-Flash",
       "description": "MiniMax-M3.1-Flash on Strix Halo: routed experts streamed from the SSD through a GPU cache, sparse attention, images and tool calls",
@@ -1733,7 +1790,7 @@
     },
     "qwen3_reranker_4b": {
       "base_model": "Qwen3-Reranker-4B",
-      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 2,675-2,842 tokens/s at 1-8 streams, 2.43x-2.59x over llama.cpp b13171",
+      "description": "Qwen3-Reranker-4B yes/no cross-encoder for gufo serve rerank on gfx1151: self-contained kernels, FP32-parity ranking, 7,574-8,467 tokens/s at 1-8 streams, 6.87x-7.70x over llama.cpp b13171",
       "drafting": [],
       "homepage": "https://github.com/alextaujenis-ai/qwen3-reranker-4b-gufo",
       "image_input": false,
@@ -1745,6 +1802,17 @@
         "BF16"
       ],
       "releases": [
+        {
+          "api_version": ">= 0.3.111",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:136a008a54d0b7c4eb3c5d64dfe87e2ee237cc202545ad8615e325ef10281178",
+          "notes": "Certified scorecard release for the v0.5.0 engine: code bytes identical to v0.5.0 (src/ and tests/ unchanged byte-for-byte across v0.5.1 and v0.5.2; the diffs are documentation, the benchmarks record, and version fields). v0.5.1 and v0.5.2 are docs-only successors of the v0.5.0 engine (src/ and tests/ byte-identical across 0.5.0, 0.5.1, 0.5.2; served binary 474ca4aa97103a3080df97f871975f83107444308868ffd1b02ec6a0711f83f1 measured at the v0.5.0 tree). v0.5.2 corrects the record for the registry validator: it drops model.sources (reserved for gufo-hosted models) and its runs cite this registered release. The listed revision carries extension.json version 0.5.2 and the clean record. Two always-on structural features: shared-prefix dedup (the chat-frame head every scored document shares is hoisted and computed once per request instead of once per document; a two-phase key sweep visits private tiles then shared tiles and never sweeps the masked gap; multi-segment dedup keeps concurrent different-query requests deduplicating) and k+64 pitched weight upload (projection weights land with 64 elements of row pitch so matrix cores read aligned rows; same math, faster loads). The dedup environment knob was removed for release: the fast path is unconditional. Certified 2026-12-21 on stock Gufo v0.44.0 (Extension API 0.3.122) on gfx1151 with warmed hipBLASLt plans, binary 474ca4aa97103a3080df97f871975f83107444308868ffd1b02ec6a0711f83f1: 7573.6 / 7636.5 / 8205.8 / 8467.3 prompt tokens/s at 1 / 2 / 4 / 8 streams (median of two sweeps, rank_order_identical true and top_k_agreement 1.0 in every cell, fast path green, spread <= 0.35 % below eight streams), 6.87x / 6.88x / 7.47x / 7.70x over the frozen llama.cpp b13171 baseline on the same corpus bytes; 40-document request 2949.7 tokens/s (2.76 documents/s) at the native 8192-token ceiling; load_ready_s 14.33; peak device memory 11047567360 B with no residency leak at teardown. FP32 golden parity PASS against HF transformers fp32 goldens (goldens 4aa333ac, corpus c220371c): mean absolute margin delta 0.0106, p99 0.0293, 0 rank flips, Spearman 1.0, top-1 equal. Numerics contract stated positively: dedup changes key accumulation order, so score tail bits move while the ordering never moves; rank-exactness replaces the byte-identity claim held through v0.4.x. api_version stays floor-only >= 0.3.111: the extension asks the host for no off-surface kernel. Linux and gfx1151 only. Weights: bf16 safetensors under Apache-2.0, fetched by gufo model install, not bundled.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "cbfbcc4da52dd6b8f1208abbfe547ba1f5ced2dd",
+          "version": "0.5.2"
+        },
         {
           "api_version": ">= 0.3.111",
           "benchmarks": "docs/benchmarks.json",
