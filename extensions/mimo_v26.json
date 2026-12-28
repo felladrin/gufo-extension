@@ -22,6 +22,17 @@
   },
   "releases": [
     {
+      "version": "0.1.5",
+      "revision": "76642622e7ffe5cba12d43487318b883f9b45dd9",
+      "digest": "sha256:831b62e52051432ffb4836a318f51e1bcc76d1532b3fa14190c5625406581bca",
+      "api_version": ">= 0.3.92, < 0.3.139",
+      "platforms": [
+        "linux"
+      ],
+      "notes": "Fixes garbage output from the first token on prompts of tens of thousands of tokens: on RDNA3 the vendored ggml's flash-attention kernel added up the weighted values in F16 for MiMo's head size, and now adds them in F32. A new GPU check compares that kernel with a double-precision reference at up to 131,072 keys. The prompt-cache identity changes, so 0.1.5 doesn't restore a --cache-disk folder that 0.1.4 wrote (its K and V came from the old sums): the first request of each conversation prefills from the start, and the old entries stay on disk until Gufo evicts them for space. With thinking on, the prompt now ends with <think>, a guard so that a thought the model closes with a bare </think> comes back as reasoning (with the fix, MiMo opened the thought itself at 84,056 and 121,760 tokens). On Gufo 0.45.0 at 131,072 tokens with --mmproj, --mtp-gguf and --prefill-ubatch 2048, in fresh loads alternating with 0.1.4: prefill is 2.6 % slower at 20,837 tokens, 4.5 % at 33,475 and 9.5 % at 121,760, decode is unchanged, the compute buffer and peak GTT are the same within 43 MiB, greedy answers differ only at near-ties except on the 121,760-token prompt (0.1.4 wrote its thought into the answer and ran out of tokens, 0.1.5 reasons and then answers), and tool calls and images pass.",
+      "benchmarks": "docs/benchmarks.json"
+    },
+    {
       "version": "0.1.4",
       "revision": "acaea7c6b86817b9e0688776753182cf90911980",
       "digest": "sha256:e7cff844fee9ec54bbdfc8bca992310d95072719b9a87e6170dd3a64be88201b",
