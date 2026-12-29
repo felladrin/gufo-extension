@@ -1219,6 +1219,17 @@
         {
           "api_version": ">= 0.3.92, < 0.3.139",
           "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:19beaf8e582da882a7609567c50b2aeec44163bd5c961f182c3bd1263696d73f",
+          "notes": "The code of 0.1.5, released as 1.0.0. docs/benchmarks.json has model-bench's numbers for this version on Gufo 0.45.0, with every routed expert in GPU memory, from depth 0 to 32,768 at a 36,864-token context: 426.96 to 303.04 tok/s prefill, and 23.88 to 21.21 tok/s decode, or 30.87 to 27.73 tok/s with one-token MTP drafts, within 2.2 % of 0.1.5's. Loading, memory and several users are TODO: model-bench can't drop the page cache or read device memory from a containerized Gufo, and the extension has only been tested with one session.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "90a1eb304d795623a350ead4c1821f5e27775b2d",
+          "version": "1.0.0"
+        },
+        {
+          "api_version": ">= 0.3.92, < 0.3.139",
+          "benchmarks": "docs/benchmarks.json",
           "digest": "sha256:831b62e52051432ffb4836a318f51e1bcc76d1532b3fa14190c5625406581bca",
           "notes": "Fixes garbage output from the first token on prompts of tens of thousands of tokens: on RDNA3 the vendored ggml's flash-attention kernel added up the weighted values in F16 for MiMo's head size, and now adds them in F32. A new GPU check compares that kernel with a double-precision reference at up to 131,072 keys. The prompt-cache identity changes, so 0.1.5 doesn't restore a --cache-disk folder that 0.1.4 wrote (its K and V came from the old sums): the first request of each conversation prefills from the start, and the old entries stay on disk until Gufo evicts them for space. With thinking on, the prompt now ends with <think>, a guard so that a thought the model closes with a bare </think> comes back as reasoning (with the fix, MiMo opened the thought itself at 84,056 and 121,760 tokens). On Gufo 0.45.0 at 131,072 tokens with --mmproj, --mtp-gguf and --prefill-ubatch 2048, in fresh loads alternating with 0.1.4: prefill is 2.6 % slower at 20,837 tokens, 4.5 % at 33,475 and 9.5 % at 121,760, decode is unchanged, the compute buffer and peak GTT are the same within 43 MiB, greedy answers differ only at near-ties except on the 121,760-token prompt (0.1.4 wrote its thought into the answer and ran out of tokens, 0.1.5 reasons and then answers), and tool calls and images pass.",
           "platforms": [
