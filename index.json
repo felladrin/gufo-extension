@@ -1332,11 +1332,12 @@
     "minimax_m31": {
       "base_model": "MiniMax-M3.1-Flash",
       "classes": {
-        "minimax-m31-iq2xxs": "frontier",
-        "minimax-m31-iq3s": "frontier"
+        "minimax-m31-pruned-285b-iq2xxs": "frontier"
       },
-      "description": "MiniMax-M3.1-Flash on Strix Halo: routed experts streamed from the SSD through a GPU cache, sparse attention, images and tool calls",
-      "drafting": [],
+      "description": "MiniMax-M3.1-Flash, primitive-ai's pruned build (84 of 128 routed experts per layer), on Strix Halo: routed experts streamed from the SSD through a GPU cache, sparse attention, images, tool calls and optional DSpark drafting",
+      "drafting": [
+        "dspark"
+      ],
       "homepage": "https://github.com/felladrin/minimax-m31-gufo-extension",
       "image_input": true,
       "labs": [
@@ -1347,10 +1348,20 @@
         "@felladrin"
       ],
       "quantization": [
-        "UD-IQ2_XXS",
-        "UD-IQ3_S"
+        "UD-IQ2_XXS"
       ],
       "releases": [
+        {
+          "api_version": ">= 0.3.138, < 0.3.139",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:cba4b4f1d007ef91a20892f2557aec44a274b9d6bf742d24815938ac54ceaee7",
+          "notes": "Prefill about 2.5x and decode about 1.7x faster than 1.0.0 on the same file; serves only the pruned GGUF (Felladrin/gguf-MiniMax-M3.1-Flash-pruned-285B); optional DSpark drafter; requires Gufo 0.45.0.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "f5b04ef38eaa882f2f4d53d18b27972d945a8b93",
+          "version": "2.0.0"
+        },
         {
           "api_version": ">= 0.3.111, < 0.3.139",
           "benchmarks": "docs/benchmarks.json",
