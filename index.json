@@ -2556,6 +2556,40 @@
       ],
       "source": "https://github.com/mecattaf/reax-gufo-extension"
     },
+    "sheetsage2": {
+      "base_model": "SheetSage2",
+      "classes": {
+        "sheetsage2": "companion"
+      },
+      "description": "SheetSage2 music score transcription: song audio to an editable ABC score on Strix Halo",
+      "drafting": [],
+      "homepage": "https://github.com/yelliver/sheetsage2-gufo-extension",
+      "image_input": false,
+      "labs": [
+        "M-A-P"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "maintainers": [
+        "@yelliver"
+      ],
+      "quantization": [
+        "FP32"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.141",
+          "benchmarks": "docs/benchmarks.json",
+          "digest": "sha256:5da31692c636cebcca211580fbf7e8f56d9bd5dfaf98a8613680d182a462a138",
+          "notes": "First release. Source and weights are CC BY-NC 4.0: the ported tokenizer tables and chord spelling follow the upstream SheetSage2 code, whose repository is tagged cc-by-nc-4.0 (see THIRD_PARTY_NOTICES.md). The SheetSage2 and MERT-v2-FullSong snapshots are pinned in models.lock.json; gufo model install sheetsage2 fetches them.",
+          "platforms": [
+            "windows"
+          ],
+          "revision": "1aeaffc5320cb00f255ac0362a168633bca6f0fc",
+          "version": "0.1.0"
+        }
+      ],
+      "source": "https://github.com/yelliver/sheetsage2-gufo-extension"
+    },
     "strycast_qwen35moe": {
       "base_model": "Qwen3.6-35B-A3B and Ornith 1.5 122B",
       "classes": {
