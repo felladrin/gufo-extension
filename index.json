@@ -1354,12 +1354,12 @@
         {
           "api_version": ">= 0.3.138, < 0.3.139",
           "benchmarks": "docs/benchmarks.json",
-          "digest": "sha256:cba4b4f1d007ef91a20892f2557aec44a274b9d6bf742d24815938ac54ceaee7",
-          "notes": "Prefill about 2.5x and decode about 1.7x faster than 1.0.0 on the same file; serves only the pruned GGUF (Felladrin/gguf-MiniMax-M3.1-Flash-pruned-285B); optional DSpark drafter; requires Gufo 0.45.0.",
+          "digest": "sha256:331926217ff7da98efe5588b06ca165fa4f076e0d84ec2332d0bdef53c3c4d43",
+          "notes": "Prefill about 2.5x and decode about 1.7x faster than 1.0.0 on the same file; serves only the pruned GGUF (Felladrin/gguf-MiniMax-M3.1-Flash-pruned-285B); optional DSpark drafter; requires Gufo 0.45.0. In Portuguese and Chinese, the pruned model does worse than the full one (it mixes English words into the answers).",
           "platforms": [
             "linux"
           ],
-          "revision": "f5b04ef38eaa882f2f4d53d18b27972d945a8b93",
+          "revision": "921a5ab44c3aa685ce40ff263a0153a8b126ac00",
           "version": "2.0.0"
         },
         {
